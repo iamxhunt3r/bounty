@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html>
-<body>
+<body onload="fire()">
 <h2>DOM XSS PoC — pstech-managementsamples.flows.telogis.com</h2>
 <p>Click the button. A new tab opens. After ~4 seconds, <code>alert(document.domain)</code> fires in that tab.</p>
 <button onclick="fire()" style="font-size:18px;padding:10px 20px;">Fire XSS</button>
